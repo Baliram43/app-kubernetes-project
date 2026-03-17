@@ -1,0 +1,18 @@
+myimage: longflew/ingress:BLUEPAGE
+
+strategy:
+   dptype: RollingUpdate
+
+
+
+# #Method 3: Delete All with ggVGd
+
+# Press Esc
+# Type:
+# ggVGd
+
+# Meaning:
+# gg → go to first line
+# V → start line selection
+# G → go to last line
+# d → delete selection

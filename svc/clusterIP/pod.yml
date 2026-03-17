@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: svc-pod-cip
+  labels:
+    app: test
+spec:
+  containers:
+    - name: test-cip-cont
+      image: nginx:1.29
+      ports:
+        - containerPort: 80
+          protocol: TCP 
+

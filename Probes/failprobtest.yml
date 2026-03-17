@@ -1,0 +1,50 @@
+#modified  Pod YAML slightly to simulate probe failures and then observed events and container logs in Kubernetes.
+#after pod created
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-probe
+  labels:
+    app: probes
+spec:
+  containers:
+    - name: my-probe-container
+      image: nginx
+      ports:
+        - containerPort: 80
+      # Liveness probe will fail because file does NOT exist
+      livenessProbe:
+        exec:
+          command:
+            - cat
+            - /usr/share/nginx/html/missing-file.html
+        initialDelaySeconds: 5
+        periodSeconds: 5
+        failureThreshold: 3
+      # Readiness probe will fail because wrong path
+      readinessProbe:
+        httpGet:
+          path: /wrongpath
+          port: 80
+        initialDelaySeconds: 5
+        periodSeconds: 5
+        failureThreshold: 3
+      # Startup probe will fail because TCP port 81 (wrong port)
+      startupProbe:
+        tcpSocket:
+          port: 81
+        initialDelaySeconds: 5
+        periodSeconds: 5
+        failureThreshold: 3
+
+# What Happens
+#Liveness Probe → container will be restarted after failing 3 times.
+#Readiness Probe → pod will be marked NotReady in the Service (no traffic).
+#Startup Probe → pod will not start fully until it passes, but we intentionally point to wrong port → will fail.
+
+#Commands to Observe Probe Behavior-->Watch pod events live
+#kubectl get events --sort-by='.lastTimestamp' -w
+
+#Follow container logs
+#kubectl logs -f pod-probe
+#Will show nginx logs -->Combine with events to correlate probe failures

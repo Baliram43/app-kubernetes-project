@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+   name: my-deployment
+   labels:
+     app: app-deploy
+   namespace: dev
+spec:
+  minReadySeconds: 5
+  replicas: 5
+  selector:
+    matchLabels:
+      app: myappdeploy
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      #name: deploy-pod -❌ You cannot set a pod name in a Deployment; Kubernetes automatically generates it. Keep it commented out.
+      labels:
+       app: myappdeploy
+    spec:
+      containers:
+        - name: deploy-cont 
+          image: nginx:1.29      #longflew/javarepo:javadevenv
+          ports:
+            - containerPort: 80
+          livenessProbe: 
+            tcpSocket:
+              port: 80
+      resources:
+        requests:
+          cpu: 125m
+          memory: 64Mi
+        limits:
+          cpu: 250m
+          memory: 128Mi
+      restartPolicy: Always       #ONFailure not use at all
+  
+  

@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+   name: my-replica
+   labels:
+     app: app-replica
+   namespace: prod
+spec:
+  minReadySeconds: 5
+  replicas: 5
+  selector:
+    matchLabels:
+      app: myappreplica
+  template:
+    metadata:
+      #name: deploy-pod
+      labels:
+        app: myappreplica
+    spec:
+      containers:
+        - name: replica-cont 
+          image: nginx:1.29
+          ports:
+            - containerPort: 80
+     
+
+   

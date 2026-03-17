@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+   name: mydp
+   labels:
+     app: myblueapp
+   namespace: prod
+spec:
+  minReadySeconds: 5
+  replicas: 4
+  selector:
+    matchLabels:
+      app: blue
+  type: RollingUpdate
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app: blue
+    spec:
+      containers:
+        - name: my-container-blue
+          image: longflew/ingress:YELLOWPAGE
+          volumeMounts:
+            - name: myconfig          # ConfigMap volume = files from ConfigMap 
+              mountPath: /usr/share/nginx/html #pod is saying: “Mount the volume called myconfig at this container path.”
+            - name: mysecret
+              mountPath: /etc/secret  # Secret volume = files from Secret
+          ports:
+            - containerPort: 80
+      volumes:
+        - name: myconfig #logical name of this volume. acts as identifier Used in volumeMounts inside the container to connect this volume to a specific path inside the container.
+          ConfigMap:
+            name: mydp-cconfig 
+          #A single volume cannot be both a ConfigMap and a Secret.[without -name ] You need two separate volumes if you want both a ConfigMap and a Secret.
+        - name: mysecret 
+          secret: 
+            secretName: mydp-sc
+              
+# volumeMounts tells Kubernetes where inside the container to mount the volume.
+
+# ConfigMap:
+# What it is: The type of the volume source.
+# Type: VolumeSource
+# Purpose: Tells Kubernetes this volume is populated from a ConfigMap, not a Secret, emptyDir, or PersistentVolume.
+
+# name: mydp-cconfig (inside ConfigMap)
+# What it is: The name of the ConfigMap in Kubernetes to use as the source.
+# Type: Reference
+# Purpose: Kubernetes will take all key-value pairs from this ConfigMap and make them files inside the volume.
+# Example: If mydp-cconfig has:
+# data:
+#   index.html: "<h1>Hello</h1>"
+# Then inside the container at /usr/share/nginx/html/index.html (via the mount), you will have that file with that content.
+ 
+# Step	                            What happens
+# Declare volume in spec.volumes	 -Creates storage from ConfigMap, Secret, etc., inside the pod
+# Declare volumeMount in container -Mounts that volume to a specific path inside the container
+
+# 💡 Important:
+# Each volume must have a unique name inside the pod.
+# Volume names and mountPaths are how containers access the data.
+# You can have multiple volumes from ConfigMaps, Secrets, or other sources in a single pod.
+
+# How it works:
+# Kubernetes injects files from ConfigMap or Secret into the pod.
+# The container can read them like normal files.
+# If ConfigMap/Secret is updated, Kubernetes can automatically update the files in the pod (with some limitations).

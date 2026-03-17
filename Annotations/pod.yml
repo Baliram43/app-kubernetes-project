@@ -1,0 +1,45 @@
+apiVersion: v1 
+kind: Pod
+metadata:
+  name: mydemo-pod
+  labels:
+    app: demo-app
+  annotations: 
+   myecr: 311601424765.dkr.ecr.ap-south-1.amazonaws.com/aws/ecrimage #❌Annotations have zero role in pulling container images
+   service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing 
+
+spec:
+  containers:
+    - name: mytest-cont
+      image: nginx:1.29
+      ports:
+        - containerPort: 80
+
+
+# aws-load-balancer-scheme: internet-facing
+# ✔ Is valid ✔ Is modern
+# ✔ Is preferred with AWS Load Balancer Controller
+# ❌ Not mandatory (default is still internet-facing)
+
+# ✅ It is recommended
+# Because:
+# Makes configuration explicit
+# Avoids confusion
+# Improves readability
+# Prevents environment-based surprises
+
+# In Kubernetes, annotations are heavily used in production — but not by Kubernetes core, rather 
+# by controllers, cloud providers, DevOps tools, and monitoring systems.
+# Without annotations → default behavior
+# With annotations → production-grade customization
+
+# 🏆 Real Production Summary
+# In real companies, annotations are heavily used for:
+# Cloud integration
+# Security (IAM)
+# Monitoring  (Prometheus Scraping)
+# Ingress tuning
+# Service mesh (Advanced Production)
+# CI/CD metadata
+# They are NOT random comments —
+# They are production control knobs 🔥

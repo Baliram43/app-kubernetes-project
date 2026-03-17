@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mysql-db-pod
+spec:
+  containers:
+    - name: db-cont1
+      image: mysql
+      ports:
+        - containerPort: 3306
+      env:
+        - name: MYSQL_ROOT_PASSWORD
+          value: rootroot
+        - name: MYSQL_USER
+          value: devops
+        - name: MYSQL_PASSWORD
+          value: devops@123
+        - name: MYSQL_DATABASE
+          value: mysqldb

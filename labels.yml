@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: label-pod1
+  labels:
+    env: dev
+    ver: "1.32"
+
+spec:
+  containers:
+    - name: cont1
+      image: longflew/javarepo:javadevenv
+      ports:
+        - containerPort: 80
+          protocol: TCP 
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: label-pod2
+  labels:
+    env: qa
+    ver: "2.32"
+
+spec:
+  containers:
+    - name: cont1
+      image: longflew/javarepo:javadevenv
+      ports:
+        - containerPort: 80
+          protocol: TCP 
+
+---

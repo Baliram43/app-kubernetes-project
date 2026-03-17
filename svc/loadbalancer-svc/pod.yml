@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: svc-pod-lb
+  labels:
+    app: test-lb
+spec:
+  containers:
+    - name: test-lb-cont
+      image: nginx:1.29
+      ports:
+        - containerPort: 80
+          protocol: TCP 
+

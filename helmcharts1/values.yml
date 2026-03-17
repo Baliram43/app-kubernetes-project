@@ -1,0 +1,21 @@
+#nested 
+spec:
+  containers:
+    image: longflew/ingress:YELLOWPAGE
+    containerPort: 80  # doted represents under that block
+
+
+# spec1: #same names not allowed
+#   containers:
+#     containerPort: 80  # doted represents under that block
+
+
+
+#OR directly you can use flat insted of nested
+# #flat
+# flatimg: img: longflew/ingress:YELLOWPAGE
+
+# #flat
+# flatport: 80
+
+# note:- here you can use any variable names in this both nested and flat. 

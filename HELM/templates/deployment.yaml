@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+   name: mydp
+   namespace: prod
+   annotations:
+     kubernetes.io/change-cause: 'this is my first version pod'    
+spec:
+  minReadySeconds: 5
+  replicas: 5
+  selector:
+    matchLabels:
+      app: myblueapp
+  strategy:
+    type: {{.Values.strategy.dptype}}
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app: myblueapp
+    spec:
+      containers:
+        - name: myblue-container 
+          image: {{.Values.myimage}}
+          ports:
+            - containerPort: 80
+
+
+
+            
+#helm create myblueapp
+#helm install myfirsthelm myblueapp
+
+#if you want advaance then use include and if condition
+#_helper.tpl inside we define include
+
+#kubectl rollout  history deployment deoplyment-name --> check deployment vwesion history

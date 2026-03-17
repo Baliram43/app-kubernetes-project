@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mydp-cconfig
+  namespace: prod
+data:
+  ECR_URL: 'http://ECR.com'
+
+ 

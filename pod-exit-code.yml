@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: demo-main-pod
+spec:
+  containers:
+    - name: cont1
+      image: longflew/javarepo:javadevenv
+      ports:
+        - containerPort: 80
+          protocol: TCP 
+
+      command: ["sh", "-c", "exit 0"]
+      #command: ["sh", "-c", "exit 1"]

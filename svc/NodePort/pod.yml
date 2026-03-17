@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: svc-pod-np
+  labels:
+    app: test-np
+spec:
+  containers:
+    - name: test-np-cont
+      image: nginx:1.29
+      ports:
+        - containerPort: 80
+          protocol: TCP 
+

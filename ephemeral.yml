@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: debug-pod
+spec:
+  containers:
+    - name: my-main-container
+      image: nginx:1.29
+      ports:
+        - containerPort: 8080
+          protocol: TCP 
+  # ephemeralcontainers:
+  #   - name: debug-container
+  #     image: busybox
+  #     stdin: true
+  #     targetContainerName: my-main-container 
+  #     tty: true
+
+#Interview-Ready Explanation
+#Ephemeral containers are temporary debugging containers added to a running Pod. They cannot be 
+#part of the Pod YAML at creation, and attempting to do so causes a strict decoding error. Use kubectl debug to inject them dynamically.

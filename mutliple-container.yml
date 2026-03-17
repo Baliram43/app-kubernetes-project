@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: demo-multi-pods
+spec:
+  containers:
+    - name: cont1
+      image: longflew/javarepo:javadevenv
+      ports:
+        - containerPort: 80
+          protocol: TCP
+
+    - name: cont2
+      image: nginx
+      ports:
+        - containerPort: 8080
+          protocol: TCP
